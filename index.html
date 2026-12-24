@@ -7,34 +7,49 @@
 <style>
   :root{
     --bg:#0d0b08; --panel:#161310; --gold:#c9a227; --gold-light:#e8c55c;
-    --text:#f0ece2; --muted:#a89e8a; --line:#5a4a1a;
+    --text:#f0ece2; --muted:#a89e8a; --line:#5a4a1a; --cell:#100e0a;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{background:var(--bg); color:var(--text); font-family:Georgia,'Times New Roman',serif; padding:20px 14px 48px;}
-  .sheet{max-width:760px; margin:0 auto; border:3px solid var(--gold); outline:1px solid var(--line); outline-offset:6px; background:var(--panel); padding:28px 22px 30px;}
-  .kicker{text-align:center; color:var(--gold); letter-spacing:4px; font-size:13px; font-weight:bold; text-transform:uppercase;}
-  h1{text-align:center; font-size:52px; letter-spacing:2px; margin:6px 0 2px;}
-  .subtitle{text-align:center; color:var(--gold-light); font-size:18px; margin-bottom:20px;}
-  .portrait{display:block; width:280px; max-width:80%; margin:0 auto 22px; border:2px solid var(--gold);}
-  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:22px;}
-  .stat{border:1px solid var(--line); padding:10px 6px; text-align:center; background:#100e0a;}
-  .stat .v{font-size:26px; font-weight:bold; color:var(--text);}
+  .sheet{max-width:780px; margin:0 auto; border:3px solid var(--gold); outline:1px solid var(--line); outline-offset:6px; background:var(--panel); padding:28px 22px 30px;}
+  h1{text-align:center; font-size:52px; letter-spacing:2px; margin:2px 0 2px;}
+  .subtitle{text-align:center; color:var(--gold-light); font-size:18px; margin-bottom:18px;}
+  .portrait{display:block; width:280px; max-width:80%; margin:0 auto 20px; border:2px solid var(--gold);}
+  .tabs{display:flex; gap:10px; margin:6px 0 22px;}
+  .tab{flex:1; text-align:center; padding:12px 6px; border:1px solid var(--gold); color:var(--gold-light); letter-spacing:3px; font-size:15px; text-transform:uppercase; cursor:pointer; background:transparent; font-family:inherit;}
+  .tab.active{background:var(--gold); color:#14100a; font-weight:bold;}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:8px;}
+  .stat{border:1px solid var(--line); padding:10px 6px; text-align:center; background:var(--cell);}
+  .stat .v{font-size:25px; font-weight:bold;}
   .stat .k{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-top:2px;}
   h2{color:var(--gold); font-size:17px; letter-spacing:3px; text-transform:uppercase; border-bottom:1px solid var(--line); padding-bottom:6px; margin:24px 0 12px;}
   .abilities{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
-  .ability{border:1px solid var(--line); background:#100e0a; text-align:center; padding:10px 4px;}
+  .ability{border:1px solid var(--line); background:var(--cell); text-align:center; padding:10px 4px;}
   .ability .name{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase;}
   .ability .score{font-size:24px; font-weight:bold;}
   .ability .mod{color:var(--gold-light); font-size:15px;}
+  .twocol{display:grid; grid-template-columns:1fr 1fr; gap:0 28px;}
   ul{list-style:none;}
   li{padding:5px 0; border-bottom:1px dotted #2c2618; font-size:16px;}
   li:last-child{border-bottom:none;}
   li b{color:var(--gold-light); font-weight:normal;}
-  .history li{padding:8px 0;}
-  .history .cap{color:var(--gold); font-size:12px; letter-spacing:2px; text-transform:uppercase; display:block; margin-bottom:2px;}
+  .dot{color:var(--gold);}
+  table{width:100%; border-collapse:collapse; font-size:15px;}
+  th{color:var(--muted); text-align:left; font-size:11px; letter-spacing:2px; text-transform:uppercase; padding:4px 6px; border-bottom:1px solid var(--line);}
+  td{padding:6px; border-bottom:1px dotted #2c2618;}
+  .persona p{font-size:16px; padding:6px 0; border-bottom:1px dotted #2c2618;}
+  .persona p:last-child{border-bottom:none;}
+  .persona b{color:var(--gold-light); font-weight:normal;}
+  .tl{position:relative; margin:8px 0 0 14px; padding-left:26px; border-left:2px solid var(--line);}
+  .event{position:relative; padding:0 0 26px;}
+  .event:before{content:""; position:absolute; left:-35px; top:4px; width:14px; height:14px; border-radius:50%; background:var(--gold); border:2px solid #14100a;}
+  .event .when{color:var(--gold); font-size:12px; letter-spacing:2px; text-transform:uppercase;}
+  .event h3{font-size:20px; margin:3px 0 6px; color:var(--text);}
+  .event p{font-size:16px; line-height:1.5; color:var(--text);}
+  .event .change{margin-top:6px; font-size:14px; color:var(--gold-light);}
   .footer{text-align:center; color:var(--gold); letter-spacing:2px; font-size:13px; margin-top:28px; text-transform:uppercase;}
   .note{text-align:center; color:var(--muted); font-size:13px; margin-top:10px;}
-  @media (max-width:520px){ h1{font-size:40px;} .grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ h1{font-size:40px;} .grid{grid-template-columns:repeat(2,1fr);} .twocol{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -43,60 +58,139 @@
   <div class="subtitle">Personaje de Campaña · Pícaro · Nivel 2 · Humano · Trasfondo: Huérfano</div>
   <img class="portrait" src="retrato.webp" alt="Miniatura de Kael, el personaje de campaña">
 
-  <div class="grid">
-    <div class="stat"><div class="v">9 / 15</div><div class="k">Puntos de golpe</div></div>
-    <div class="stat"><div class="v">14</div><div class="k">Armadura</div></div>
-    <div class="stat"><div class="v">+3</div><div class="k">Iniciativa</div></div>
-    <div class="stat"><div class="v">30</div><div class="k">Velocidad (pies)</div></div>
-    <div class="stat"><div class="v">12</div><div class="k">Percepción pasiva</div></div>
-    <div class="stat"><div class="v">42</div><div class="k">Monedas de oro</div></div>
+  <div class="tabs">
+    <button class="tab active" id="tab-hoja" onclick="showSec('hoja')">La Hoja</button>
+    <button class="tab" id="tab-timeline" onclick="showSec('timeline')">Timeline</button>
   </div>
 
-  <h2>Características</h2>
-  <div class="abilities">
-    <div class="ability"><div class="name">Fuerza</div><div class="score">10</div><div class="mod">+0</div></div>
-    <div class="ability"><div class="name">Destreza</div><div class="score">16</div><div class="mod">+3</div></div>
-    <div class="ability"><div class="name">Constitución</div><div class="score">12</div><div class="mod">+1</div></div>
-    <div class="ability"><div class="name">Inteligencia</div><div class="score">13</div><div class="mod">+1</div></div>
-    <div class="ability"><div class="name">Sabiduría</div><div class="score">11</div><div class="mod">+0</div></div>
-    <div class="ability"><div class="name">Carisma</div><div class="score">14</div><div class="mod">+2</div></div>
-  </div>
+  <section id="sec-hoja">
+    <div class="grid">
+      <div class="stat"><div class="v">14</div><div class="k">Clase de armadura</div></div>
+      <div class="stat"><div class="v">+3</div><div class="k">Iniciativa</div></div>
+      <div class="stat"><div class="v">30</div><div class="k">Velocidad (pies)</div></div>
+      <div class="stat"><div class="v">9 / 15</div><div class="k">Puntos de golpe</div></div>
+      <div class="stat"><div class="v">2d8</div><div class="k">Dados de golpe</div></div>
+      <div class="stat"><div class="v">12</div><div class="k">Percepción pasiva</div></div>
+      <div class="stat"><div class="v">+2</div><div class="k">Bono de competencia</div></div>
+      <div class="stat"><div class="v">300</div><div class="k">Puntos de experiencia</div></div>
+      <div class="stat"><div class="v">—</div><div class="k">Inspiración</div></div>
+    </div>
 
-  <h2>Competencias destacadas</h2>
-  <ul>
-    <li><b>Sigilo</b> +5</li>
-    <li><b>Juego de manos</b> +5</li>
-    <li><b>Engaño</b> +4</li>
-    <li><b>Percepción</b> +2</li>
-    <li><b>Salvaciones:</b> Destreza +5, Inteligencia +3</li>
-  </ul>
+    <h2>Características y salvaciones</h2>
+    <div class="abilities">
+      <div class="ability"><div class="name">Fuerza</div><div class="score">10</div><div class="mod">+0 · Salv. +0</div></div>
+      <div class="ability"><div class="name">Destreza</div><div class="score">16</div><div class="mod">+3 · Salv. +5 <span class="dot">●</span></div></div>
+      <div class="ability"><div class="name">Constitución</div><div class="score">12</div><div class="mod">+1 · Salv. +1</div></div>
+      <div class="ability"><div class="name">Inteligencia</div><div class="score">13</div><div class="mod">+1 · Salv. +3 <span class="dot">●</span></div></div>
+      <div class="ability"><div class="name">Sabiduría</div><div class="score">11</div><div class="mod">+0 · Salv. +0</div></div>
+      <div class="ability"><div class="name">Carisma</div><div class="score">14</div><div class="mod">+2 · Salv. +2</div></div>
+    </div>
 
-  <h2>Rasgos de clase</h2>
-  <ul>
-    <li><b>Ataque furtivo:</b> +1d6 de daño una vez por turno, con ventaja o con un aliado junto al objetivo.</li>
-    <li><b>Acción astuta:</b> puede Correr, Destrabarse o Esconderse como acción adicional.</li>
-    <li><b>Jerga de ladrones:</b> entiende el código secreto de los pícaros.</li>
-  </ul>
+    <h2>Habilidades</h2>
+    <div class="twocol">
+      <ul>
+        <li><b>Acrobacias</b> (Des) +5 <span class="dot">●</span></li>
+        <li><b>Atletismo</b> (Fue) +0</li>
+        <li><b>Conocimiento arcano</b> (Int) +1</li>
+        <li><b>Engaño</b> (Car) +4 <span class="dot">●</span></li>
+        <li><b>Historia</b> (Int) +1</li>
+        <li><b>Interpretación</b> (Car) +2</li>
+        <li><b>Intimidación</b> (Car) +2</li>
+        <li><b>Investigación</b> (Int) +1</li>
+        <li><b>Juego de manos</b> (Des) +5 <span class="dot">●</span></li>
+      </ul>
+      <ul>
+        <li><b>Medicina</b> (Sab) +0</li>
+        <li><b>Naturaleza</b> (Int) +1</li>
+        <li><b>Percepción</b> (Sab) +2 <span class="dot">●</span></li>
+        <li><b>Perspicacia</b> (Sab) +0</li>
+        <li><b>Persuasión</b> (Car) +2</li>
+        <li><b>Religión</b> (Int) +1</li>
+        <li><b>Sigilo</b> (Des) +7 <span class="dot">●●</span></li>
+        <li><b>Supervivencia</b> (Sab) +0</li>
+        <li><b>Trato con animales</b> (Sab) +0</li>
+      </ul>
+    </div>
+    <p class="note" style="text-align:left;">● competente · ●● pericia (doble bono)</p>
 
-  <h2>Equipo</h2>
-  <ul>
-    <li>Armadura de cuero</li>
-    <li>Estoque y daga</li>
-    <li>Herramientas de ladrón</li>
-    <li>Poción de curación ×1</li>
-    <li>Llave de bronce de la puerta sellada</li>
-    <li>Raciones ×3, cuerda, yesquero y una antorcha</li>
-    <li>Farol de la miniatura — su seña de identidad</li>
-  </ul>
+    <h2>Ataques</h2>
+    <table>
+      <tr><th>Arma</th><th>Bonificación</th><th>Daño</th><th>Notas</th></tr>
+      <tr><td>Estoque</td><td>+5</td><td>1d8+3 perforante</td><td>Sutil</td></tr>
+      <tr><td>Daga</td><td>+5</td><td>1d4+3 perforante</td><td>Sutil, ligera, arrojadiza (20/60)</td></tr>
+      <tr><td>Arco corto</td><td>+5</td><td>1d6+3 perforante</td><td>Munición, alcance 80/320</td></tr>
+      <tr><td>Ataque furtivo</td><td>—</td><td>+1d6</td><td>1 vez por turno, con ventaja o aliado junto al objetivo</td></tr>
+    </table>
 
-  <h2>Historial en la campaña</h2>
-  <ul class="history">
-    <li><span class="cap">Capítulo 2</span>Kael entra en escena: la Audiencia lo creó con la clase ganadora de la votación. Primer ataque furtivo contra el trasgo de la entrada.</li>
-    <li><span class="cap">Capítulo 3</span>La Audiencia votó abrir la puerta sellada. La trampa le costó 6 puntos de golpe (de 15 a 9) y se quedó la llave de bronce que había detrás.</li>
-  </ul>
+    <h2>Rasgos</h2>
+    <ul>
+      <li><b>Ataque furtivo (1d6):</b> daño extra una vez por turno si ataca con ventaja o con un aliado a 5 pies del objetivo, con un arma sutil o a distancia.</li>
+      <li><b>Acción astuta:</b> en cada turno puede Correr, Destrabarse o Esconderse como acción adicional.</li>
+      <li><b>Pericia:</b> Sigilo y herramientas de ladrón — el bono de competencia se aplica dos veces.</li>
+      <li><b>Jerga de ladrones:</b> entiende y usa el código secreto de los pícaros.</li>
+      <li><b>Salvaciones contra muerte:</b> éxitos ○○○ · fallos ○○○</li>
+    </ul>
+
+    <h2>Equipo y monedas</h2>
+    <ul>
+      <li>Armadura de cuero · estoque · daga ×2 · arco corto y 20 flechas</li>
+      <li>Herramientas de ladrón</li>
+      <li>Mochila: raciones ×3, cuerda de 50 pies, yesquero, antorcha, odre de agua</li>
+      <li>Poción de curación ×1</li>
+      <li>Llave de bronce de la puerta sellada</li>
+      <li>Farol — su seña de identidad, lo lleva siempre encendido en las mazmorras</li>
+      <li><b>Monedas:</b> 42 de oro · 8 de plata · 15 de cobre</li>
+    </ul>
+
+    <h2>Personalidad</h2>
+    <div class="persona">
+      <p><b>Rasgo:</b> No se fía ni de su sombra, pero paga siempre sus deudas.</p>
+      <p><b>Ideal:</b> Nadie le dice dónde está su techo; nació sin nada y piensa morir libre.</p>
+      <p><b>Vínculo:</b> El farol era de su madre. Si se apaga, vuelve a buscarlo aunque sea lo último que haga.</p>
+      <p><b>Defecto:</b> No puede resistirse a una puerta cerrada con llave.</p>
+      <p><b>Alineamiento:</b> Caótico bueno · <b>Edad:</b> 19 · <b>Aspecto:</b> bajo, rápido, capa verde remendada y las manos siempre cerca de las dagas.</p>
+    </div>
+  </section>
+
+  <section id="sec-timeline" style="display:none;">
+    <div class="tl">
+      <div class="event">
+        <div class="when">Antes del capítulo 2 · La votación</div>
+        <h3>La Audiencia crea a su personaje</h3>
+        <p>La primera gran votación del canal no fue sobre la historia: fue sobre quién la iba a vivir. La Audiencia eligió la clase del personaje entre las opciones de la encuesta, y con la clase ganadora se construyó su hoja completa: características, equipo y trasfondo. Desde ese momento el personaje es del canal entero — nadie lo controla en solitario, y cada decisión importante sobre él vuelve a votación.</p>
+        <p class="change">Resultado: nace Kael, pícaro de nivel 1, con su hoja publicada en esta página.</p>
+      </div>
+      <div class="event">
+        <div class="when">Capítulo 2 · La Cuarta Noche</div>
+        <h3>La entrada en escena</h3>
+        <p>Kael apareció en la historia como lo que es: un huérfano que llevaba dos días siguiendo al grupo a distancia, atraído por el sonido de la campana. Cuando el trasgo de la entrada emboscó al grupo, su primer ataque furtivo desde las sombras lo presentó mejor que cualquier discurso. El grupo lo aceptó en la hoguera — con la condición de que el farol se apaga cuando lo diga el explorador.</p>
+        <p class="change">Cambio en la hoja: entra en la campaña · primer ataque furtivo registrado · sube a nivel 2 (300 PX) al cerrar el capítulo.</p>
+      </div>
+      <div class="event">
+        <div class="when">Capítulo 3 · La decisión de la puerta</div>
+        <h3>La puerta sellada</h3>
+        <p>El grupo encontró una puerta de bronce sin manija, con una sola cerradura y olor a ozono. La votación estuvo abierta hasta el jueves y ganó el «ábrela» por poco. Kael trabajó la cerradura con sus herramientas — la abrió, y la trampa de descarga que guardaba el umbral le costó 6 puntos de golpe. Detrás no había tesoro: había una llave de bronce idéntica a la puerta, colgando de un clavo. La Audiencia decidió que la llevaba él.</p>
+        <p class="change">Cambio en la hoja: puntos de golpe 15 → 9 · objeto nuevo: llave de bronce de la puerta sellada.</p>
+      </div>
+      <div class="event">
+        <div class="when">Estado actual</div>
+        <h3>Herido, con la llave en el bolsillo</h3>
+        <p>Kael sigue en pie, a 9 de 15 puntos de golpe, con una poción de curación que la Audiencia aún no ha votado usar. La llave que lleva abre algo — todavía no se sabe qué. La próxima decisión sobre él se vota esta semana y se juega en el capítulo del viernes.</p>
+        <p class="change">Pendiente de votación: usar la poción ahora o guardarla.</p>
+      </div>
+    </div>
+  </section>
 
   <div class="footer">Roll For It · @RollForItDND</div>
-  <div class="note">Hoja viva: se actualiza con cada capítulo de La Cuarta Noche.</div>
+  <div class="note">Hoja viva: se actualiza con cada capítulo de La Cuarta Noche. La historia completa, en el Timeline.</div>
 </div>
+<script>
+function showSec(name){
+  document.getElementById('sec-hoja').style.display = name==='hoja' ? 'block' : 'none';
+  document.getElementById('sec-timeline').style.display = name==='timeline' ? 'block' : 'none';
+  document.getElementById('tab-hoja').classList.toggle('active', name==='hoja');
+  document.getElementById('tab-timeline').classList.toggle('active', name==='timeline');
+}
+</script>
 </body>
 </html>
