@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kael — La Audiencia · Roll For It</title>
+<style>
+  :root{
+    --bg:#0d0b08; --panel:#161310; --gold:#c9a227; --gold-light:#e8c55c;
+    --text:#f0ece2; --muted:#a89e8a; --line:#5a4a1a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:Georgia,'Times New Roman',serif; padding:20px 14px 48px;}
+  .sheet{max-width:760px; margin:0 auto; border:3px solid var(--gold); outline:1px solid var(--line); outline-offset:6px; background:var(--panel); padding:28px 22px 30px;}
+  .kicker{text-align:center; color:var(--gold); letter-spacing:4px; font-size:13px; font-weight:bold; text-transform:uppercase;}
+  h1{text-align:center; font-size:52px; letter-spacing:2px; margin:6px 0 2px;}
+  .subtitle{text-align:center; color:var(--gold-light); font-size:18px; margin-bottom:20px;}
+  .portrait{display:block; width:280px; max-width:80%; margin:0 auto 22px; border:2px solid var(--gold);}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:22px;}
+  .stat{border:1px solid var(--line); padding:10px 6px; text-align:center; background:#100e0a;}
+  .stat .v{font-size:26px; font-weight:bold; color:var(--text);}
+  .stat .k{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-top:2px;}
+  h2{color:var(--gold); font-size:17px; letter-spacing:3px; text-transform:uppercase; border-bottom:1px solid var(--line); padding-bottom:6px; margin:24px 0 12px;}
+  .abilities{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  .ability{border:1px solid var(--line); background:#100e0a; text-align:center; padding:10px 4px;}
+  .ability .name{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase;}
+  .ability .score{font-size:24px; font-weight:bold;}
+  .ability .mod{color:var(--gold-light); font-size:15px;}
+  ul{list-style:none;}
+  li{padding:5px 0; border-bottom:1px dotted #2c2618; font-size:16px;}
+  li:last-child{border-bottom:none;}
+  li b{color:var(--gold-light); font-weight:normal;}
+  .history li{padding:8px 0;}
+  .history .cap{color:var(--gold); font-size:12px; letter-spacing:2px; text-transform:uppercase; display:block; margin-bottom:2px;}
+  .footer{text-align:center; color:var(--gold); letter-spacing:2px; font-size:13px; margin-top:28px; text-transform:uppercase;}
+  .note{text-align:center; color:var(--muted); font-size:13px; margin-top:10px;}
+  @media (max-width:520px){ h1{font-size:40px;} .grid{grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="kicker">La Audiencia</div>
+  <h1>KAEL</h1>
+  <div class="subtitle">Pícaro · Nivel 2 · Humano · Trasfondo: Huérfano</div>
+  <img class="portrait" src="retrato.webp" alt="Miniatura de Kael, el personaje de la Audiencia">
+
+  <div class="grid">
+    <div class="stat"><div class="v">9 / 15</div><div class="k">Puntos de golpe</div></div>
+    <div class="stat"><div class="v">14</div><div class="k">Armadura</div></div>
+    <div class="stat"><div class="v">+3</div><div class="k">Iniciativa</div></div>
+    <div class="stat"><div class="v">30</div><div class="k">Velocidad (pies)</div></div>
+    <div class="stat"><div class="v">12</div><div class="k">Percepción pasiva</div></div>
+    <div class="stat"><div class="v">42</div><div class="k">Monedas de oro</div></div>
+  </div>
+
+  <h2>Características</h2>
+  <div class="abilities">
+    <div class="ability"><div class="name">Fuerza</div><div class="score">10</div><div class="mod">+0</div></div>
+    <div class="ability"><div class="name">Destreza</div><div class="score">16</div><div class="mod">+3</div></div>
+    <div class="ability"><div class="name">Constitución</div><div class="score">12</div><div class="mod">+1</div></div>
+    <div class="ability"><div class="name">Inteligencia</div><div class="score">13</div><div class="mod">+1</div></div>
+    <div class="ability"><div class="name">Sabiduría</div><div class="score">11</div><div class="mod">+0</div></div>
+    <div class="ability"><div class="name">Carisma</div><div class="score">14</div><div class="mod">+2</div></div>
+  </div>
+
+  <h2>Competencias destacadas</h2>
+  <ul>
+    <li><b>Sigilo</b> +5</li>
+    <li><b>Juego de manos</b> +5</li>
+    <li><b>Engaño</b> +4</li>
+    <li><b>Percepción</b> +2</li>
+    <li><b>Salvaciones:</b> Destreza +5, Inteligencia +3</li>
+  </ul>
+
+  <h2>Rasgos de clase</h2>
+  <ul>
+    <li><b>Ataque furtivo:</b> +1d6 de daño una vez por turno, con ventaja o con un aliado junto al objetivo.</li>
+    <li><b>Acción astuta:</b> puede Correr, Destrabarse o Esconderse como acción adicional.</li>
+    <li><b>Jerga de ladrones:</b> entiende el código secreto de los pícaros.</li>
+  </ul>
+
+  <h2>Equipo</h2>
+  <ul>
+    <li>Armadura de cuero</li>
+    <li>Estoque y daga</li>
+    <li>Herramientas de ladrón</li>
+    <li>Poción de curación ×1</li>
+    <li>Llave de bronce de la puerta sellada</li>
+    <li>Raciones ×3, cuerda, yesquero y una antorcha</li>
+    <li>Farol de la miniatura — su seña de identidad</li>
+  </ul>
+
+  <h2>Historial en la campaña</h2>
+  <ul class="history">
+    <li><span class="cap">Capítulo 2</span>Kael entra en escena: la Audiencia lo creó con la clase ganadora de la votación. Primer ataque furtivo contra el trasgo de la entrada.</li>
+    <li><span class="cap">Capítulo 3</span>La Audiencia votó abrir la puerta sellada. La trampa le costó 6 puntos de golpe (de 15 a 9) y se quedó la llave de bronce que había detrás.</li>
+  </ul>
+
+  <div class="footer">Roll For It · @RollForItDND</div>
+  <div class="note">Hoja viva: se actualiza con cada capítulo de La Cuarta Noche.</div>
+</div>
+</body>
+</html>
